@@ -22,6 +22,15 @@ Honest limit, stated in the repo and the video: a Gno realm cannot intercept tra
 - Public repo: https://github.com/andrs0x-hue/gnome-guard — pushed 2026-12-04, branch `main`, commit `fef81b93fbfec9712c30b307a9143f40c7f9dc7b`, 18 text files (demo-video mp4/mp3/png binaries excluded from the push — video is uploaded separately to YouTube, see below).
 - Live testnet deployment: https://onyx.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard (also via https://latest.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard) — deployed 2026-12-03, deploy tx `K/npphUo2hu17hpO3FGne3rUGjPtqP5yQIvG8UYSR8w=` at height 1597987, `ClaimOwner` done (gnoweb shows Owner `g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn`, Status live)
 - Demo video: https://youtu.be/jAzyc1Cj290 — uploaded 2026-12-04 to the Gnome Guard YouTube channel, title "Gnome Guard — Self-Custody Vault for Gno.land | Gnome Tavern Hackathon", 116.7s, 1280×720. Video file: `docs/demo-video/gnome-guard-demo.mp4`; sources + narration in `docs/demo-video/`.
+
+## Submission status: SUBMITTED ✅
+
+- **Submitted:** 2026-12-04, DoraHacks Build ID 53176 — https://dorahacks.io/build/53176
+- **Status:** Under Review ("Build Submitted! … now under review. You can still edit this Build before judging.")
+- **Submitted as:** andrs0x-hue (via existing GitHub session; GitHub password sign-in is disabled for this account — "This account does not support password sign-in")
+- **Contact (organizers only):** Telegram @papaanett, backup Discord andreas.5758
+- **Organizer answers:** realm path r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard, new project, payout wallet g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn, country Indonesia, heard via DoraHacks, KYC: Yes
+- **Next dates:** judging 18–21 Dec 2026, winners 21 Dec, winners' KYC deadline 22 Dec, payout 23–24 Dec 2026 in GNOT.
 - Dashboard: the realm's own gnoweb page (same URL as the deployment)
 
 ## Track / category
