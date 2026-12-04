@@ -21,7 +21,7 @@ Honest limit, stated in the repo and the video: a Gno realm cannot intercept tra
 
 - Public repo: https://github.com/andrs0x-hue/gnome-guard — pushed 2026-12-04, branch `main`, commit `fef81b93fbfec9712c30b307a9143f40c7f9dc7b`, 18 text files (demo-video mp4/mp3/png binaries excluded from the push — video is uploaded separately to YouTube, see below).
 - Live testnet deployment: https://onyx.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard (also via https://latest.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard) — deployed 2026-12-03, deploy tx `K/npphUo2hu17hpO3FGne3rUGjPtqP5yQIvG8UYSR8w=` at height 1597987, `ClaimOwner` done (gnoweb shows Owner `g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn`, Status live)
-- Demo video (180s): [TODO — upload `docs/demo-video/gnome-guard-demo.mp4` to YouTube (or another public host) and paste the link here. Video is rendered from live testnet data; source slides + narration in `docs/demo-video/`. Do NOT paste a repo file path — DoraHacks needs a playable link.]
+- Demo video: https://youtu.be/jAzyc1Cj290 — uploaded 2026-12-04 to the Gnome Guard YouTube channel, title "Gnome Guard — Self-Custody Vault for Gno.land | Gnome Tavern Hackathon", 116.7s, 1280×720. Video file: `docs/demo-video/gnome-guard-demo.mp4`; sources + narration in `docs/demo-video/`.
 - Dashboard: the realm's own gnoweb page (same URL as the deployment)
 
 ## Track / category
