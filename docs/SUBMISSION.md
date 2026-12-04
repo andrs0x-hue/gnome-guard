@@ -19,7 +19,7 @@ Honest limit, stated in the repo and the video: a Gno realm cannot intercept tra
 
 ## Links (fill in before submitting)
 
-- Public repo: [TODO — `gh auth login` in the VM (or on Andreas's machine), then `git push` this repo; paste the GitHub URL here. Local repo is committed and ready: commit `e5219f7`, branch `main`, 15 files, secret sweep clean 2026-12-04 — see Pre-submit checklist.]
+- Public repo: https://github.com/andrs0x-hue/gnome-guard — pushed 2026-12-04, branch `main`, commit `fef81b93fbfec9712c30b307a9143f40c7f9dc7b`, 18 text files (demo-video mp4/mp3/png binaries excluded from the push — video is uploaded separately to YouTube, see below).
 - Live testnet deployment: https://onyx.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard (also via https://latest.testnets.gno.land/r/g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn/gnomeguard) — deployed 2026-12-03, deploy tx `K/npphUo2hu17hpO3FGne3rUGjPtqP5yQIvG8UYSR8w=` at height 1597987, `ClaimOwner` done (gnoweb shows Owner `g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn`, Status live)
 - Demo video (180s): [TODO — upload `docs/demo-video/gnome-guard-demo.mp4` to YouTube (or another public host) and paste the link here. Video is rendered from live testnet data; source slides + narration in `docs/demo-video/`. Do NOT paste a repo file path — DoraHacks needs a playable link.]
 - Dashboard: the realm's own gnoweb page (same URL as the deployment)
@@ -85,13 +85,5 @@ in or submit until the repo + video URLs exist.
   VM; segment 6 is labelled local-simulator on screen). Sources +
   narration in `docs/demo-video/`. Still needs: upload to YouTube/public
   host, link pasted above.
-- [x] Local git repo ready to push — `git init`, committed `e5219f7`
-  (branch `main`, 15 files), secret sweep clean 2026-12-04 (no mnemonics,
-  no private keys, no password values; only the public deployer address
-  `g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn`, local-dev `alice`, and test
-  fixtures). `.gitignore` covers `.deploy-tmp/`, `test-wallet/`, `*.tx`.
-  BLOCKED on push: `gh` is not logged in (`gh auth status`: not logged
-  into any GitHub hosts) and no git credential exists in this VM.
-  Needs Andreas: `gh auth login` (secure flow, never his password in
-  chat), create repo, `git push`. Do NOT create a GitHub account for him.
+- [x] Public GitHub repo pushed 2026-12-04 — https://github.com/andrs0x-hue/gnome-guard, branch `main`, commit `fef81b93fbfec9712c30b307a9143f40c7f9dc7b` (18 text files; demo-video binaries excluded). Secret sweep clean 2026-12-04 (no mnemonics, no private keys, no password values; only the public deployer address `g12uq5txhf3nfgw384t2ztmua8uknvrqc2vkvuzn`, local-dev `alice`, and test fixtures). `.gitignore` covers `.deploy-tmp/`, `test-wallet/`, `*.tx`.
 - [ ] DoraHacks form filled with the links above; submit before **18 Dec 2026 08:00 WIB**
