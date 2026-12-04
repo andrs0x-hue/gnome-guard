@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gnome Guard — a self-custody guard vault on Gno.land</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 2rem; margin-bottom: 0; }
+  .tagline { font-size: 1.15rem; color: #444; margin-top: 4px; }
+  h2 { margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  th { background: #f4f4f4; }
+  code { background: #f4f4f4; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  pre { background: #111; color: #e8e8e8; padding: 14px; border-radius: 8px; overflow-x: auto; }
+  pre code { background: none; color: inherit; padding: 0; }
+  .warn { background: #fff7e6; border: 1px solid #f0c36d; border-radius: 8px; padding: 12px 16px; }
+  .pass { color: #0a7a2f; font-weight: 600; }
+  .fail { color: #b00020; font-weight: 600; }
+  a { color: #0b5fff; }
+  footer { margin-top: 3em; color: #666; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>Gnome Guard</h1>
+<p class="tagline">Set your own security rules. The vault enforces them on every withdrawal.</p>
+<p>A Gnome Tavern Hackathon entry for Gno.land. A vault realm: deposit GNOT, and money can only leave when <strong>all</strong> of your rules pass. A withdrawal that breaks a rule fails the whole transaction — no funds move.</p>
+
+<div class="warn">
+<strong>The honest limit:</strong> a Gno realm cannot intercept transfers from a normal wallet. GNOT is protected once it is moved <em>into</em> the vault. GNOT left in a wallet is unguarded. This page, the README, and the demo video all say so.
+</div>
+
+<h2>Rules</h2>
+<table>
+<tr><th>Rule</th><th>Default</th><th>Change it with</th></tr>
+<tr><td>Max per transaction</td><td>1 GNOT</td><td><code>SetMaxPerTx</code></td></tr>
+<tr><td>Max per day (rolling 24h, in blocks)</td><td>5 GNOT</td><td><code>SetDailyLimit</code></td></tr>
+<tr><td>Cooldown between withdrawals</td><td>100 blocks (~6 min)</td><td><code>SetCooldownBlocks</code></td></tr>
+<tr><td>Destination allowlist</td><td>off (any address)</td><td><code>SetAllowlistEnabled</code> + <code>AddAllowlist</code></td></tr>
+<tr><td>Pause / kill-switch</td><td>off</td><td><code>SetPaused</code></td></tr>
+</table>
+<p>All amounts in ugnot (1 GNOT = 1,000,000 ugnot). Only the owner can deposit, withdraw, or change rules.</p>
+
+<h2>Try it</h2>
+<p>The live UI is the realm's own gnoweb page (Render dashboard). Deploy target: Onyx testnet (<code>onyx-1</code>).</p>
+<pre><code># Claim ownership (once, right after deploy)
+gnokey maketx call -pkgpath "gno.land/r/&lt;your-g1&gt;/gnomeguard" \
+  -func ClaimOwner -gas-fee 2000ugnot -gas-wanted 2000000 \
+  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;
+
+# Deposit 5 GNOT
+gnokey maketx call -pkgpath "gno.land/r/&lt;your-g1&gt;/gnomeguard" \
+  -func Deposit -send 5000000ugnot -gas-fee 2000ugnot -gas-wanted 2000000 \
+  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;
+
+# Withdraw 0.5 GNOT
+gnokey maketx call -pkgpath "gno.land/r/&lt;your-g1&gt;/gnomeguard" \
+  -func Withdraw -args &lt;g1-address&gt; -args 500000 \
+  -gas-fee 2000ugnot -gas-wanted 2000000 \
+  -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land:443 &lt;key&gt;</code></pre>
+
+<h2>Attack simulator</h2>
+<p><code>scripts/simulate.sh</code> runs these cases against a local <code>gnodev</code> chain:</p>
+<table>
+<tr><th>Case</th><th>Expected</th></tr>
+<tr><td>Legit withdrawal (0.5 GNOT)</td><td class="pass">PASSES</td></tr>
+<tr><td>Withdraw 2 GNOT (over 1 GNOT max)</td><td class="fail">REJECTED — amount exceeds max per transaction</td></tr>
+<tr><td>Withdraw 0.6 GNOT after 0.5 spent (1 GNOT daily)</td><td class="fail">REJECTED — amount exceeds daily limit</td></tr>
+<tr><td>Withdraw inside the cooldown</td><td class="fail">REJECTED — cooldown active</td></tr>
+<tr><td>Withdraw to a non-allowlisted address</td><td class="fail">REJECTED — destination is not allowlisted</td></tr>
+<tr><td>Withdraw while paused</td><td class="fail">REJECTED — vault is paused</td></tr>
+</table>
+
+<h2>Links</h2>
+<ul>
+<li>Docs: <a href="https://docs.gno.land">docs.gno.land</a> · Faucet: <a href="https://faucet.gno.land">faucet.gno.land</a> · Adena wallet: <a href="https://adena.app">adena.app</a></li>
+<li>Hackathon: <a href="https://dorahacks.io/hackathon/gnome-tavern/detail">Gnome Tavern on DoraHacks</a> — submissions close 18 Dec 2026 08:00 WIB</li>
+<li>Repo: see <code>README.md</code> in this project (public repo link added at submission time)</li>
+</ul>
+
+<h2>Status</h2>
+<p><strong>2026-12-03:</strong> realm code, 17 unit tests, deploy script, simulator, and docs are written. Unit tests <strong>17/17 pass</strong> and the attack simulator passes <strong>19/19</strong> on a live local chain (see <code>docs/TESTS.md</code>). Testnet deployment is pending a human faucet step. Not submitted yet.</p>
+
+<footer>Gnome Guard — testnet only, not audited, do not use with anything of value. MIT licensed.</footer>
+</body>
+</html>

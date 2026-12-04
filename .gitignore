@@ -1,0 +1,18 @@
+# Gno / Go
+.gno/
+gnowork.toml
+
+# Local keybases, deployment staging, test artifacts
+.deploy-tmp/
+*.log
+
+# OS / editor
+.DS_Store
+*.swp
+*~
+
+# Never commit keys / wallets / signed txs (test-wallet lives outside this repo,
+# but guard against an accidental copy landing here)
+test-wallet/
+*.tx
+*.tx.json
